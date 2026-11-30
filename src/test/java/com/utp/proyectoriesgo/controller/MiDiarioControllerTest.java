@@ -1,6 +1,6 @@
 package com.utp.proyectoriesgo.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.utp.proyectoriesgo.config.SecurityConfig;
 import com.utp.proyectoriesgo.dto.DiarioRequest;
 import com.utp.proyectoriesgo.dto.DiarioResponse;
@@ -25,6 +25,7 @@ import java.util.List;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -52,10 +53,12 @@ class MiDiarioControllerTest {
     @MockitoBean
     private UserDetailsService userDetailsService;
 
-    private Usuario usuarioPrueba() {
-        Usuario u = new Usuario("natty.a", "hash", true);
-        u.setId(5L);
-        u.setSeudonimo("Natty");
+    // Se crea una sola vez (no dentro de when(...)) para no anidar stubbing de Mockito.
+    private final Usuario usuaria = crearUsuaria();
+
+    private static Usuario crearUsuaria() {
+        Usuario u = mock(Usuario.class);
+        when(u.getId()).thenReturn(5L);
         return u;
     }
 
@@ -68,7 +71,7 @@ class MiDiarioControllerTest {
     @Test
     @WithMockUser(username = "natty.a", roles = "USER")
     void listar_conSesion_devuelve200YLista() throws Exception {
-        when(usuarioService.actual(any())).thenReturn(usuarioPrueba());
+        when(usuarioService.actual(any())).thenReturn(usuaria);
         when(diarioService.listar(5L)).thenReturn(List.of(
                 new DiarioResponse(1L, 5L, "Mi día", LocalDateTime.now(), 4, "Tranquila", "Todo bien.")
         ));
@@ -83,7 +86,7 @@ class MiDiarioControllerTest {
     @Test
     @WithMockUser(username = "natty.a", roles = "USER")
     void crear_conDatosValidos_devuelve201() throws Exception {
-        when(usuarioService.actual(any())).thenReturn(usuarioPrueba());
+        when(usuarioService.actual(any())).thenReturn(usuaria);
         DiarioRequest req = new DiarioRequest("Mi entrada", 5, "Calma", "Texto privado");
         DiarioResponse res = new DiarioResponse(10L, 5L, "Mi entrada", LocalDateTime.now(), 5, "Calma", "Texto privado");
 
@@ -102,7 +105,7 @@ class MiDiarioControllerTest {
     @Test
     @WithMockUser(username = "natty.a", roles = "USER")
     void obtenerPorId_siEsDeOtraUsuaria_responde404() throws Exception {
-        when(usuarioService.actual(any())).thenReturn(usuarioPrueba());
+        when(usuarioService.actual(any())).thenReturn(usuaria);
         when(diarioService.obtenerPorId(eq(99L), eq(5L)))
                 .thenThrow(new RecursoNoEncontradoException("Entrada de diario no encontrada"));
 
@@ -113,7 +116,7 @@ class MiDiarioControllerTest {
     @Test
     @WithMockUser(username = "natty.a", roles = "USER")
     void eliminar_siEsDeOtraUsuaria_responde404() throws Exception {
-        when(usuarioService.actual(any())).thenReturn(usuarioPrueba());
+        when(usuarioService.actual(any())).thenReturn(usuaria);
         doThrow(new RecursoNoEncontradoException("Entrada de diario no encontrada"))
                 .when(diarioService).eliminar(eq(99L), eq(5L));
 

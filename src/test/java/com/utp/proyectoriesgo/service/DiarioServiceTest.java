@@ -114,7 +114,7 @@ class DiarioServiceTest {
         assertEquals("Título actualizado", res.titulo());
         assertEquals(4, res.estadoAnimo());
         assertEquals("Aliviada", res.emocion());
-        assertEquals("Texto nuevo", res.contenido());
+        assertEquals("Texto nuevo.", res.contenido());
     }
 
     @Test

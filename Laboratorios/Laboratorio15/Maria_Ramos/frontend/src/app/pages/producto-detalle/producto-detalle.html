@@ -1,31 +1,41 @@
 <section class="detalle">
-  @if (producto) {
-    <span class="categoria">{{ producto.categoria }}</span>
 
-    <h1>{{ producto.nombre }}</h1>
+  @if (cargando()) {
+    <p class="mensaje-carga">Cargando información del producto...</p>
+  }
 
-    <p class="descripcion">
-      {{ producto.descripcion }}
-    </p>
+  @if (error()) {
+    <div class="mensaje-error">
+      <h1>Producto no encontrado</h1>
+      <p>{{ error() }}</p>
+
+      <a routerLink="/productos" class="btn-volver">
+        Volver al catálogo
+      </a>
+    </div>
+  }
+
+  @if (!cargando() && producto(); as item) {
+    <span class="categoria">{{ item.categoria }}</span>
+
+    <h1>{{ item.nombre }}</h1>
 
     <p class="precio">
-      {{ producto.precio | currency:'PEN':'S/ ' }}
+      {{ item.precio | currency:'PEN':'S/ ' }}
+    </p>
+
+    <p class="stock">
+      Stock disponible: {{ item.stock }} unidades
     </p>
 
     <p class="codigo">
-      Código del producto: #{{ producto.id }}
+      Código del producto: #{{ item.id }}
     </p>
-
-    <a routerLink="/productos" class="btn-volver">
-      Volver al catálogo
-    </a>
-  } @else {
-    <h1>Producto no encontrado</h1>
-
-    <p>El producto que buscas no existe en nuestro catálogo.</p>
 
     <a routerLink="/productos" class="btn-volver">
       Volver al catálogo
     </a>
   }
+
 </section>
+

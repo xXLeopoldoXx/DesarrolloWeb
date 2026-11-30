@@ -7,11 +7,27 @@ import { NoEncontrado } from './pages/no-encontrado/no-encontrado';
 import { FormularioPlantilla } from './pages/formulario-plantilla/formulario-plantilla';
 import { FormularioReactivo } from './pages/formulario-reactivo/formulario-reactivo';
 import { Usuarios } from './pages/usuarios/usuarios';
+import { Login } from './pages/login/login';
+
+import { authGuard, adminGuard } from './security/auth.guard';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
-  { path: 'productos', component: Productos },
-  { path: 'productos/:id', component: ProductoDetalle },
+
+  // Autenticación - Laboratorio 15
+  { path: 'login', component: Login },
+
+  // Productos
+  {
+    path: 'productos',
+    component: Productos,
+    canActivate: [authGuard]
+  },
+  {
+    path: 'productos/:id',
+    component: ProductoDetalle,
+    canActivate: [authGuard]
+  },
 
   // Formularios - Laboratorio 13
   { path: 'plantilla', component: FormularioPlantilla },
@@ -20,6 +36,22 @@ export const routes: Routes = [
   // Gestión de usuarios - Laboratorio 14
   { path: 'usuarios', component: Usuarios },
 
+  // Panel administrativo - Laboratorio 15
+  {
+    path: 'admin',
+    loadComponent: () =>
+      import('./pages/admin/admin').then(m => m.Admin),
+    canActivate: [adminGuard]
+  },
+
+  // Salida de inventario - Laboratorio 15
+  {
+    path: 'salida-stock',
+    loadComponent: () =>
+      import('./pages/salida-stock/salida-stock')
+        .then(m => m.SalidaStock),
+    canActivate: [adminGuard]
+  },
+
   { path: '**', component: NoEncontrado }
 ];
-

@@ -10,11 +10,13 @@
         Inicio
       </a>
 
-      <a
-        routerLink="/productos"
-        routerLinkActive="activo">
-        Productos
-      </a>
+      @if (authService.estaAutenticado()) {
+        <a
+          routerLink="/productos"
+          routerLinkActive="activo">
+          Productos
+        </a>
+      }
 
       <a
         routerLink="/plantilla"
@@ -33,6 +35,28 @@
         routerLinkActive="activo">
         Usuarios
       </a>
+
+      @if (authService.tieneRol('ROLE_ADMIN')) {
+        <a
+          routerLink="/admin"
+          routerLinkActive="activo">
+          Administración
+        </a>
+      }
+
+      @if (authService.estaAutenticado()) {
+        <button
+          type="button"
+          (click)="cerrarSesion()">
+          Cerrar sesión
+        </button>
+      } @else {
+        <a
+          routerLink="/login"
+          routerLinkActive="activo">
+          Iniciar sesión
+        </a>
+      }
     </nav>
   </div>
 </header>
@@ -42,5 +66,6 @@
 </main>
 
 <app-footer />
+
 
 

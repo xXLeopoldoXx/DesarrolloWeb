@@ -53,5 +53,14 @@ export const routes: Routes = [
     canActivate: [adminGuard]
   },
 
+   // Registro de productos - Laboratorio 15
+  {
+    path: 'crear-producto',
+    loadComponent: () =>
+      import('./pages/crear-producto/crear-producto')
+       .then(m => m.CrearProducto),
+    canActivate: [adminGuard]
+  },
+
   { path: '**', component: NoEncontrado }
 ];

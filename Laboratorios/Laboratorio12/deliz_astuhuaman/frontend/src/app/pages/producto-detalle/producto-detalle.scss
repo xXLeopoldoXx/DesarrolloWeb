@@ -1,0 +1,43 @@
+.detail {
+  background: white;
+  border: 1px solid #d9e2ec;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(15, 61, 102, 0.08);
+
+  .eyebrow {
+    margin: 0;
+    color: #168aad;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  h1 {
+    margin: 0.4rem 0 0.75rem;
+    color: #0f3d66;
+  }
+
+  p {
+    color: #486581;
+    line-height: 1.5;
+  }
+
+  h2 {
+    margin: 1.25rem 0;
+    color: #168aad;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #0f3d66;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

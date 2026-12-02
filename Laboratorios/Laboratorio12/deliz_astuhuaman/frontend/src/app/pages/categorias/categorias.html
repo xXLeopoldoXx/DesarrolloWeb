@@ -1,0 +1,23 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">CATÁLOGO</p>
+    <h1>Categorías</h1>
+  </div>
+
+  <a class="back-link" routerLink="/productos">Ver productos</a>
+</section>
+
+<div class="grid">
+  @for (categoria of categorias; track categoria.nombre) {
+    <article class="categoria-card">
+      <span class="badge">Categoría disponible</span>
+      <h2>{{ categoria.nombre }}</h2>
+      <p>{{ categoria.cantidad }} {{ categoria.cantidad === 1 ? 'producto' : 'productos' }}</p>
+      <ul class="items">
+        @for (nombreProducto of categoria.productos; track nombreProducto) {
+          <li>{{ nombreProducto }}</li>
+        }
+      </ul>
+    </article>
+  }
+</div>

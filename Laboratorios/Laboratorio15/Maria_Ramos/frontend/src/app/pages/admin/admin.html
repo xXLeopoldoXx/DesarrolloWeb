@@ -1,0 +1,64 @@
+<section class="admin-container">
+
+  <header class="admin-header">
+    <div>
+      <h1>Panel administrativo</h1>
+      <p>Resumen general de la Tienda UTP</p>
+    </div>
+
+    <button type="button" (click)="obtenerResumen()">
+      Actualizar indicadores
+    </button>
+  </header>
+
+  <div class="admin-acciones">
+    <a routerLink="/salida-stock" class="btn-inventario">
+      📦 Registrar salida de inventario
+    </a>
+
+    <a routerLink="/crear-producto" class="btn-crear">
+      ➕ Registrar nuevo producto
+    </a>
+  </div>
+
+  @if (cargando()) {
+    <p class="mensaje-carga">Cargando indicadores...</p>
+  }
+
+  @if (error()) {
+    <div class="mensaje-error">
+      {{ error() }}
+    </div>
+  }
+
+  @if (resumen(); as datos) {
+    <div class="indicadores">
+
+      <article class="tarjeta">
+        <span class="icono">📦</span>
+        <h3>Total de productos</h3>
+        <p class="valor">{{ datos.totalProductos }}</p>
+      </article>
+
+      <article class="tarjeta">
+        <span class="icono">⚠️</span>
+        <h3>Productos con stock bajo</h3>
+        <p class="valor">{{ datos.productosStockBajo }}</p>
+      </article>
+
+      <article class="tarjeta">
+        <span class="icono">📊</span>
+        <h3>Total de movimientos</h3>
+        <p class="valor">{{ datos.totalMovimientos }}</p>
+      </article>
+
+      <article class="tarjeta">
+        <span class="icono">🟢</span>
+        <h3>Estado del backend</h3>
+        <p class="estado">{{ datos.estado }}</p>
+      </article>
+
+    </div>
+  }
+
+</section>

@@ -1,0 +1,90 @@
+<section class="catalogo">
+  <div class="encabezado">
+    <div>
+      <h1>Catálogo de productos</h1>
+      <p>Explora nuestros productos disponibles.</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn-actualizar"
+      (click)="obtenerProductos()">
+      Actualizar catálogo
+    </button>
+  </div>
+
+  <div class="filtro-precios">
+    <h3>Filtrar por rango de precios</h3>
+
+    <div class="campos-filtro">
+      <div>
+        <label for="minPrecio">Precio mínimo (S/)</label>
+        <input
+          id="minPrecio"
+          type="number"
+          min="0"
+          [(ngModel)]="minPrecio"
+        />
+      </div>
+
+      <div>
+        <label for="maxPrecio">Precio máximo (S/)</label>
+        <input
+          id="maxPrecio"
+          type="number"
+          min="0"
+          [(ngModel)]="maxPrecio"
+        />
+      </div>
+
+      <button type="button" (click)="filtrarPorPrecio()">
+        Filtrar
+      </button>
+
+      <button
+        type="button"
+        class="btn-limpiar"
+        (click)="limpiarFiltro()">
+        Limpiar filtro
+      </button>
+    </div>
+  </div>
+
+  <div class="resumen">
+    <span>Total de productos: {{ productos().length }}</span>
+    <span>Favoritos registrados: {{ favoritos() }}</span>
+  </div>
+
+  @if (filtroAplicado()) {
+    <p class="filtro-activo">Mostrando resultados del filtro de precios.</p>
+  }
+
+  @if (cargando()) {
+    <p class="mensaje-carga">Cargando productos desde el servidor...</p>
+  }
+
+  @if (error()) {
+    <div class="mensaje-error">
+      {{ error() }}
+    </div>
+  }
+
+  @if (!cargando() && !error()) {
+    @if (productos().length > 0) {
+      <div class="grid">
+        @for (producto of productos(); track producto.id) {
+          <app-producto-card
+            [producto]="producto"
+            (verDetalle)="irDetalle($event)"
+            (favoritoSeleccionado)="registrarFavorito($event)"
+          />
+        }
+      </div>
+    } @else {
+      <p class="mensaje-vacio">
+        No hay productos que coincidan con la búsqueda.
+      </p>
+    }
+  }
+</section>
+

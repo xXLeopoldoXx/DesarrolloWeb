@@ -1,0 +1,63 @@
+<section class="salida-stock">
+  <div class="encabezado">
+    <h1>Salida de inventario</h1>
+    <p>Registra la salida de unidades del inventario.</p>
+  </div>
+
+  <form (ngSubmit)="registrarSalida()">
+
+    <div class="campo">
+      <label for="producto">Seleccionar producto</label>
+
+      <select
+        id="producto"
+        name="productoId"
+        [(ngModel)]="productoId"
+        required>
+        <option [ngValue]="0">Selecciona un producto</option>
+
+        @for (producto of productos(); track producto.id) {
+          <option [ngValue]="producto.id">
+            {{ producto.nombre }} - Stock: {{ producto.stock }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="cantidad">Cantidad a retirar</label>
+
+      <input
+        id="cantidad"
+        type="number"
+        name="cantidad"
+        min="1"
+        step="1"
+        [(ngModel)]="cantidad"
+        required
+      />
+    </div>
+
+    @if (error()) {
+      <div class="mensaje-error">
+        {{ error() }}
+      </div>
+    }
+
+    @if (mensaje()) {
+      <div class="mensaje-exito">
+        {{ mensaje() }}
+      </div>
+    }
+
+    <div class="acciones">
+      <button type="submit" [disabled]="cargando()">
+        {{ cargando() ? 'Registrando...' : 'Registrar salida' }}
+      </button>
+
+      <a routerLink="/admin" class="btn-volver">
+        Volver al panel
+      </a>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,90 @@
+<section class="diagnostico" aria-labelledby="titulo-diagnostico">
+  <header>
+    <h1 id="titulo-diagnostico">Diagnóstico de integración</h1>
+    <p class="atenuado">Comprueba la conexión con Spring Boot y el envío de datos JSON.</p>
+  </header>
+
+  <div class="tarjeta diagnostico__estado">
+    <div>
+      <h2>Estado de la API</h2>
+      @if (estado(); as actual) {
+        <p role="status"><strong>{{ actual.estado }}</strong> · {{ actual.servicio }} · {{ actual.fecha }}</p>
+      } @else if (!operacion()) {
+        <p class="atenuado">Aún no hay un resultado de conectividad.</p>
+      }
+    </div>
+    <button class="boton boton--secundario" type="button" (click)="consultar()" [disabled]="!!operacion()">
+      Consultar estado
+    </button>
+  </div>
+
+  @if (operacion()) {
+    <p class="aviso" role="status">{{ operacion() === 'estado' ? 'Consultando la API…' : 'Validando los datos…' }}</p>
+  }
+  @if (error()) {
+    <p class="aviso aviso--error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="tarjeta">
+    <h2>Validar un envío</h2>
+    <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+      <div>
+        <label for="diag-nombre">Nombre</label>
+        <input id="diag-nombre" formControlName="nombre" required
+          [attr.aria-invalid]="formulario.controls.nombre.touched && formulario.controls.nombre.invalid"
+          aria-describedby="diag-nombre-ayuda">
+        <p class="ayuda" id="diag-nombre-ayuda">Escribe al menos 3 caracteres.</p>
+      </div>
+
+      <div class="campos">
+        <div>
+          <label for="diag-monto">Monto (S/)</label>
+          <input id="diag-monto" type="number" formControlName="monto" min="0.01" step="0.01" required
+            [attr.aria-invalid]="formulario.controls.monto.touched && formulario.controls.monto.invalid"
+            aria-describedby="diag-monto-ayuda">
+          <p class="ayuda" id="diag-monto-ayuda">Mínimo S/ 0.01.</p>
+        </div>
+
+        <div>
+          <label for="diag-fecha">Fecha</label>
+          <input id="diag-fecha" type="date" formControlName="fecha" [max]="hoy" required
+            [attr.aria-invalid]="formulario.controls.fecha.touched && formulario.controls.fecha.invalid"
+            aria-describedby="diag-fecha-ayuda">
+          <p class="ayuda" id="diag-fecha-ayuda">Usa la fecha de hoy o una anterior.</p>
+        </div>
+      </div>
+
+      <div>
+        <label for="diag-correo">Correo ficticio <span class="atenuado">(opcional)</span></label>
+        <input id="diag-correo" type="email" formControlName="correo" maxlength="254" autocomplete="off"
+          [attr.aria-invalid]="formulario.controls.correo.touched && formulario.controls.correo.invalid"
+          aria-describedby="diag-correo-ayuda">
+        <p class="ayuda" id="diag-correo-ayuda">Puedes dejarlo vacío.</p>
+        @if (formulario.controls.correo.touched && formulario.controls.correo.invalid) {
+          <p class="aviso aviso--error" role="alert">Escribe un correo válido o deja el campo vacío.</p>
+        }
+      </div>
+
+      @if (formulario.invalid && (formulario.controls.nombre.touched ||
+          formulario.controls.monto.touched || formulario.controls.fecha.touched)) {
+        <p class="aviso aviso--error" role="alert">Revisa los campos señalados antes de enviar el JSON.</p>
+      }
+
+      <button class="boton" type="submit" [disabled]="!!operacion()">Enviar JSON</button>
+    </form>
+  </div>
+
+  @if (respuesta(); as dato) {
+    <section class="aviso aviso--exito diagnostico__respuesta" role="status" aria-label="Respuesta de la API">
+      <h2>{{ dato.mensaje }}</h2>
+      <dl>
+        <div><dt>Nombre</dt><dd>{{ dato.nombre }}</dd></div>
+        <div><dt>Monto recibido</dt><dd>{{ dato.monto }}</dd></div>
+        <div><dt>Fecha ISO</dt><dd>{{ dato.fecha }}</dd></div>
+        @if (dato.correo) {
+          <div><dt>Correo recibido</dt><dd>{{ dato.correo }}</dd></div>
+        }
+      </dl>
+    </section>
+  }
+</section>

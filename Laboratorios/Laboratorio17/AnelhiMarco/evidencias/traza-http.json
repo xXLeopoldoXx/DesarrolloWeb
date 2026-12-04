@@ -1,0 +1,93 @@
+[
+  {
+    "id": "P01",
+    "metodo": "GET",
+    "ruta": "/",
+    "http": 200
+  },
+  {
+    "id": "P02",
+    "metodo": "GET",
+    "ruta": "/api/productos",
+    "http": 401
+  },
+  {
+    "id": "P03",
+    "metodo": "POST",
+    "ruta": "/api/auth/login",
+    "http": 200,
+    "navegador": "JWT recibido y utilizado para el perfil"
+  },
+  {
+    "id": "P04/P10",
+    "metodo": "GET",
+    "url": "http://localhost:8088/api/productos",
+    "http": 200,
+    "bearer": "presente, valor excluido",
+    "navegador": "el origen de Angular y la API coincide"
+  },
+  {
+    "id": "P05",
+    "metodo": "POST",
+    "ruta": "/api/inventario/1/salida?cantidad=1",
+    "http": 403,
+    "bearer": "presente, valor excluido"
+  },
+  {
+    "id": "P06",
+    "metodo": "POST",
+    "ruta": "/api/inventario/1/salida?cantidad=2",
+    "http": 200,
+    "stockAntes": 10,
+    "stockDespues": 8,
+    "movimientos": 1
+  },
+  {
+    "id": "P07",
+    "metodo": "POST",
+    "ruta": "/api/inventario/1/salida?cantidad=9",
+    "http": 409,
+    "bearer": "presente, valor excluido"
+  },
+  {
+    "id": "P08",
+    "metodo": "GET",
+    "ruta": "/inventario/salida/1",
+    "http": 200
+  },
+  {
+    "id": "P12",
+    "metodo": "POST",
+    "ruta": "/api/inventario/1/salida?cantidad=1",
+    "http": 401,
+    "bearer": "presente, valor excluido"
+  },
+  {
+    "id": "P11",
+    "metodo": "GET",
+    "ruta": "/api/productos",
+    "http": 502,
+    "bearer": "presente, valor excluido"
+  },
+  {
+    "id": "P09-backend",
+    "metodo": "GET",
+    "ruta": "/api/productos/1",
+    "http": 200,
+    "bearer": "presente, valor excluido"
+  },
+  {
+    "id": "P09-db",
+    "metodo": "GET",
+    "ruta": "/api/productos/1",
+    "http": 200,
+    "bearer": "presente, valor excluido"
+  },
+  {
+    "id": "FRONTEND",
+    "metodo": "GET",
+    "ruta": "/api/productos/1",
+    "http": 200,
+    "bearer": "presente, valor excluido"
+  }
+]

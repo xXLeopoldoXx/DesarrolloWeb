@@ -1,0 +1,50 @@
+.diagnostico {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+  margin-inline: auto;
+
+  header p, .ayuda, .aviso, .diagnostico__estado p {
+    margin-bottom: 0;
+  }
+
+  form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  form > button {
+    justify-self: start;
+  }
+}
+
+.diagnostico__estado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+
+  h2 {
+    margin-bottom: .25rem;
+  }
+}
+
+.diagnostico__respuesta {
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    margin-bottom: 0;
+  }
+
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 26rem) {
+  .diagnostico .campos {
+    grid-template-columns: 1fr;
+  }
+}

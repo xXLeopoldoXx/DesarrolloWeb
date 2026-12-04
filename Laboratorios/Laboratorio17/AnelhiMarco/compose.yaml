@@ -1,0 +1,70 @@
+name: tienda-lab17
+
+services:
+  db:
+    image: postgres:18.6-alpine3.24
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tienda_lab17
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?Defina DB_ADMIN_PASSWORD}
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./db/01-rol-aplicacion.sql:/docker-entrypoint-initdb.d/01-rol-aplicacion.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - PGPASSWORD="$$DB_PASSWORD" psql -h 127.0.0.1 -U tienda_app -d "$$POSTGRES_DB" -w -tAc 'SELECT 1' >/dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      - datos
+
+  backend:
+    build: ./tienda
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: lab
+      LAB17_BIND_ADDRESS: 0.0.0.0
+      LAB17_DB_HOST: db
+      LAB17_DB_USER: tienda_app
+      LAB17_DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD}
+      LAB17_JWT_SECRET_BASE64: ${JWT_SECRET_BASE64:?Defina JWT_SECRET_BASE64}
+      LAB17_DEMO_USER_PASSWORD: ${LAB_USER_PASSWORD:?Defina LAB_USER_PASSWORD}
+      LAB17_DEMO_ADMIN_PASSWORD: ${LAB_ADMIN_PASSWORD:?Defina LAB_ADMIN_PASSWORD}
+    expose:
+      - "8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/api/publico/estado"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+    networks:
+      - web
+      - datos
+
+  frontend:
+    build: ./tienda-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - web
+
+volumes:
+  postgres_data:
+
+networks:
+  web:
+  datos:
+    internal: true

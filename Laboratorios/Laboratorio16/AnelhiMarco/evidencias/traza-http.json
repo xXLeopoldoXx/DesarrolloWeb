@@ -1,0 +1,142 @@
+[
+  {
+    "id": "T02",
+    "origen": "http://localhost:4200",
+    "metodo": "GET",
+    "url": "http://localhost:8080/api/diagnostico/estado",
+    "http": 200,
+    "bearer": "presente, valor excluido",
+    "allowOrigin": "http://localhost:4200",
+    "respuesta": {
+      "estado": "OPERATIVO",
+      "servicio": "Tienda UTP API",
+      "fecha": "2026-12-03"
+    }
+  },
+  {
+    "id": "T05",
+    "origen": "http://localhost:4200",
+    "metodo": "POST",
+    "url": "http://localhost:8080/api/diagnostico/validar",
+    "http": 200,
+    "bearer": "presente, valor excluido",
+    "allowOrigin": "http://localhost:4200",
+    "respuesta": {
+      "mensaje": "Datos recibidos y validados",
+      "nombre": "Prueba integral",
+      "monto": 125.5,
+      "fecha": "2026-10-01"
+    },
+    "jsonEnviado": {
+      "nombre": "Prueba integral",
+      "monto": 125.5,
+      "fecha": "2026-10-01"
+    }
+  },
+  {
+    "id": "T03",
+    "metodo": "GET",
+    "ruta": "/api/diagnostico/estado",
+    "http": 401
+  },
+  {
+    "id": "T04",
+    "metodo": "GET",
+    "ruta": "/api/diagnostico/estado",
+    "http": 401
+  },
+  {
+    "id": "T06",
+    "metodo": "POST",
+    "ruta": "/api/diagnostico/validar",
+    "http": 400,
+    "respuesta": {
+      "codigo": "VALIDACION",
+      "mensaje": "nombre: Ingresa al menos 3 caracteres.",
+      "fecha": "2026-12-03T21:08:37.3140405"
+    }
+  },
+  {
+    "id": "T07",
+    "metodo": "POST",
+    "ruta": "/api/diagnostico/validar",
+    "http": 400,
+    "respuesta": {
+      "codigo": "VALIDACION",
+      "mensaje": "monto: El monto debe ser mayor o igual a 0.01.",
+      "fecha": "2026-12-03T21:08:37.3426715"
+    }
+  },
+  {
+    "id": "T08",
+    "metodo": "POST",
+    "ruta": "/api/diagnostico/validar",
+    "http": 400,
+    "respuesta": {
+      "codigo": "JSON_INVALIDO",
+      "mensaje": "Comprueba el formato del JSON, los tipos de datos y la fecha yyyy-MM-dd.",
+      "fecha": "2026-12-03T21:08:37.3614766"
+    }
+  },
+  {
+    "id": "T09",
+    "metodo": "POST",
+    "ruta": "/api/diagnostico/validar",
+    "http": 400,
+    "respuesta": {
+      "codigo": "VALIDACION",
+      "mensaje": "monto: Ingresa el monto.",
+      "fecha": "2026-12-03T21:08:37.3748582"
+    }
+  },
+  {
+    "id": "T10",
+    "metodo": "GET",
+    "ruta": "/api/diagnosticos/estado",
+    "http": 404
+  },
+  {
+    "id": "T11",
+    "metodo": "GET",
+    "ruta": "/api/admin/resumen",
+    "http": 403
+  },
+  {
+    "id": "EXTRA-CORREO",
+    "metodo": "POST",
+    "ruta": "/api/diagnostico/validar",
+    "http": 400,
+    "respuesta": {
+      "codigo": "VALIDACION",
+      "mensaje": "correo: Escribe un correo válido.",
+      "fecha": "2026-12-03T21:08:37.4809427"
+    }
+  },
+  {
+    "id": "T13",
+    "metodo": "OPTIONS",
+    "ruta": "/api/diagnostico/validar",
+    "http": 200,
+    "origen": "http://localhost:4200",
+    "allowOrigin": "http://localhost:4200",
+    "allowMethods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+    "allowHeaders": "authorization, content-type"
+  },
+  {
+    "id": "T12",
+    "metodo": "OPTIONS",
+    "ruta": "/api/diagnostico/validar",
+    "http": 403,
+    "origen": "http://127.0.0.1:4200",
+    "allowOrigin": null,
+    "navegador": "Chrome registró el bloqueo por política CORS"
+  },
+  {
+    "id": "T01",
+    "metodo": "GET",
+    "ruta": "/api/diagnostico/estado",
+    "http": null,
+    "angularStatus": 0,
+    "navegador": "Spring Boot detenido; la interfaz mostró el aviso"
+  }
+]

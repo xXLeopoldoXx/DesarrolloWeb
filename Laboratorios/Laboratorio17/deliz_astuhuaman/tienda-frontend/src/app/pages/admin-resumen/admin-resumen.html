@@ -1,0 +1,34 @@
+<section class="tarjeta">
+  <h1>Panel de administración</h1>
+
+  @if (error()) {
+    <p class="aviso-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (resumen(); as r) {
+    <div class="indicadores">
+      <article>
+        <span>Productos</span>
+        <strong>{{ r.totalProductos }}</strong>
+      </article>
+      <article>
+        <span>Unidades en stock</span>
+        <strong>{{ r.unidadesEnStock }}</strong>
+      </article>
+      <article>
+        <span>Valor del inventario</span>
+        <strong>{{ r.valorInventario | currency: 'PEN' : 'S/ ' }}</strong>
+      </article>
+      <article>
+        <span>Productos sin stock</span>
+        <strong>{{ r.productosSinStock }}</strong>
+      </article>
+      <article>
+        <span>Movimientos registrados</span>
+        <strong>{{ r.totalMovimientos }}</strong>
+      </article>
+    </div>
+  } @else if (!error()) {
+    <p>Cargando indicadores…</p>
+  }
+</section>

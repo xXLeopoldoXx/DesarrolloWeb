@@ -1,0 +1,26 @@
+<header class="cabecera">
+  <div class="marca">
+    <strong>Tienda UTP</strong>
+    <span>Inventario desplegado con Nginx + Docker Compose</span>
+    <small class="version">versión de laboratorio 17</small>
+  </div>
+
+  <nav aria-label="Navegación principal">
+    @if (auth.autenticado()) {
+      <a routerLink="/productos" routerLinkActive="activo">Catálogo</a>
+      @if (auth.tieneRol('ROLE_ADMIN')) {
+        <a routerLink="/productos/nuevo" routerLinkActive="activo">Nuevo producto</a>
+        <a routerLink="/admin/resumen" routerLinkActive="activo">Panel ADMIN</a>
+      }
+      <a routerLink="/diagnostico" routerLinkActive="activo">Diagnóstico</a>
+      <span class="sesion">{{ auth.perfil()?.username }}</span>
+      <button type="button" (click)="auth.cerrarSesion()">Cerrar sesión</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="activo">Iniciar sesión</a>
+    }
+  </nav>
+</header>
+
+<main class="contenedor">
+  <router-outlet />
+</main>

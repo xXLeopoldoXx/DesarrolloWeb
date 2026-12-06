@@ -1,0 +1,123 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: system-ui, Arial, sans-serif;
+  color: #1f2937;
+  background: #f3f7f9;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+// Estilos compartidos por las paginas
+.tarjeta {
+  margin-bottom: 1.25rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #d8e5ea;
+  border-radius: 1rem;
+  box-shadow: 0 6px 22px #0f4c6612;
+}
+
+.tarjeta h1,
+.tarjeta h2 {
+  margin-top: 0;
+  color: #0f4c66;
+}
+
+.campo {
+  display: grid;
+  gap: .4rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: .7rem;
+  border: 1px solid #a9bdc9;
+  border-radius: .5rem;
+}
+
+input:focus,
+select:focus {
+  outline: 3px solid rgba(15, 76, 102, .18);
+  border-color: #0f4c66;
+}
+
+.btn,
+button.btn {
+  display: inline-block;
+  padding: .7rem 1.1rem;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  background: #0f4c66;
+  border: 0;
+  border-radius: .5rem;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+  }
+
+  &.secundario {
+    color: #0f4c66;
+    background: #e5eef2;
+  }
+}
+
+.error {
+  color: #b42318;
+}
+
+.exito {
+  padding: .8rem 1rem;
+  color: #067647;
+  background: #e6f6ee;
+  border-radius: .5rem;
+}
+
+.aviso-error {
+  padding: .8rem 1rem;
+  color: #912018;
+  background: #fde8e7;
+  border-radius: .5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: .7rem;
+  text-align: left;
+  border-bottom: 1px solid #dbe6ea;
+}
+
+th {
+  color: #0f4c66;
+  background: #eaf2f5;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+}

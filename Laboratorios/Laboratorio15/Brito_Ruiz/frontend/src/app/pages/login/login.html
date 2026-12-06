@@ -1,0 +1,34 @@
+<section class="login tarjeta">
+  <h1>Tienda UTP</h1>
+  <p class="subtitulo">Inicia sesión para consultar el inventario.</p>
+
+  @if (motivo() === 'sesion') {
+    <p class="aviso" role="status">Tu sesión venció o no es válida. Vuelve a ingresar.</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="entrar()" novalidate>
+    <div class="campo">
+      <label for="username">Usuario</label>
+      <input id="username" formControlName="username" autocomplete="username" />
+      @if (form.controls.username.touched && form.controls.username.invalid) {
+        <small class="error">Escribe tu usuario.</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="password">Contraseña</label>
+      <input id="password" type="password" formControlName="password" autocomplete="current-password" />
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="error">Escribe tu contraseña.</small>
+      }
+    </div>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" class="boton" [disabled]="enviando()">
+      {{ enviando() ? 'Ingresando…' : 'Ingresar' }}
+    </button>
+  </form>
+</section>

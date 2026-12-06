@@ -1,0 +1,81 @@
+@use 'estilos/variables' as v;
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.filtro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filtro__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filtro__error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.tabla {
+  overflow-x: auto;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid v.$borde;
+  text-align: left;
+}
+
+th {
+  background: v.$primario-claro;
+  color: v.$primario;
+  font-size: 0.85rem;
+}
+
+.num {
+  text-align: right;
+}
+
+.stock {
+  display: inline-block;
+  min-width: 2.2rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #e8f5ee;
+  color: v.$exito;
+  font-weight: 700;
+  text-align: center;
+
+  &--bajo {
+    background: #fdecea;
+    color: v.$error;
+  }
+}
+
+td a {
+  color: v.$primario;
+  font-weight: 600;
+}
+
+.solo-lectura,
+.vacio {
+  color: v.$texto-suave;
+}

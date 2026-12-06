@@ -1,0 +1,47 @@
+# Tienda UTP: 3 servicios. Solo "frontend" publica un puerto (127.0.0.1:8088); backend y db quedan en la red interna.
+# Adaptación del equipo: PostgreSQL 17 en lugar de MySQL 8.4 (misma base que los laboratorios anteriores).
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tienda_db
+      POSTGRES_USER: tienda_app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  backend:
+    build: .
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: lab          # cuentas y catálogo de práctica SOLO con este perfil
+      SERVER_PORT: "8080"                  # dentro del contenedor (no se publica en el anfitrión)
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/tienda_db
+      SPRING_DATASOURCE_USERNAME: tienda_app
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "false"
+      JWT_SECRET_BASE64: ${JWT_SECRET_BASE64:?Defina JWT_SECRET_BASE64}
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8080"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:80"
+    depends_on:
+      - backend
+
+volumes:
+  pg_data:

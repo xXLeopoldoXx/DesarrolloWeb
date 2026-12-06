@@ -1,0 +1,30 @@
+@use 'estilos/variables' as v;
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+article {
+  display: grid;
+  gap: 0.35rem;
+
+  span {
+    color: v.$texto-suave;
+  }
+
+  strong {
+    font-size: 2rem;
+    color: v.$primario;
+  }
+
+  &.alerta strong {
+    color: v.$error;
+  }
+}
+
+.estado {
+  font-size: 1.05rem !important;
+  color: v.$exito !important;
+}

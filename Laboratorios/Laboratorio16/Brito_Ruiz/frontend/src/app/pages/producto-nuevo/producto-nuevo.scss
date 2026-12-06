@@ -1,0 +1,28 @@
+@use 'estilos/variables' as v;
+
+.formulario {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+
+  a {
+    color: v.$primario;
+  }
+}

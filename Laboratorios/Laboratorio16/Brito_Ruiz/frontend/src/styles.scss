@@ -1,0 +1,93 @@
+@use 'estilos/variables' as v;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: v.$texto;
+  background: #f4f8fa;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+}
+
+.tarjeta {
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border: 1px solid v.$borde;
+  border-radius: v.$radio;
+  background: #fff;
+  box-shadow: v.$sombra;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.6rem;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: v.$primario;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &--suave {
+    background: v.$primario-claro;
+    color: v.$primario;
+  }
+}
+
+.campo {
+  display: grid;
+  gap: 0.3rem;
+
+  label {
+    font-weight: 600;
+  }
+
+  input {
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #a9bdc9;
+    border-radius: 0.5rem;
+    font: inherit;
+  }
+
+  input.ng-touched.ng-invalid {
+    border-color: v.$error;
+  }
+}
+
+.error {
+  color: v.$error;
+}
+
+.exito {
+  color: v.$exito;
+  font-weight: 600;
+}
+
+.subtitulo {
+  color: v.$texto-suave;
+  margin: 0 0 1.25rem;
+}

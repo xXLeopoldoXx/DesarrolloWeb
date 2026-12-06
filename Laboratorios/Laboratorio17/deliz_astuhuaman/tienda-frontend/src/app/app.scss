@@ -1,0 +1,76 @@
+$primario: #0f4c66;
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 2rem;
+  color: #fff;
+  background: $primario;
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+
+  span {
+    font-size: .85rem;
+    opacity: .85;
+  }
+}
+
+.version {
+  align-self: flex-start;
+  margin-top: .25rem;
+  padding: .1rem .5rem;
+  font-size: .75rem;
+  color: $primario;
+  background: #fff;
+  border-radius: 999px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+nav a {
+  padding: .5rem .8rem;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: .4rem;
+
+  &:hover,
+  &.activo {
+    color: $primario;
+    background: #fff;
+  }
+}
+
+.sesion {
+  opacity: .9;
+}
+
+nav button {
+  padding: .5rem .8rem;
+  color: $primario;
+  cursor: pointer;
+  background: #e5eef2;
+  border: 0;
+  border-radius: .4rem;
+}
+
+.contenedor {
+  width: min(100% - 2rem, 1040px);
+  margin: 1.5rem auto;
+}

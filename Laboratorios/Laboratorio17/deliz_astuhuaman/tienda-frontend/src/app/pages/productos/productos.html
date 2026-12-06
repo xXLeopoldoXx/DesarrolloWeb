@@ -1,0 +1,64 @@
+<section class="tarjeta">
+  <h1>Catálogo de productos</h1>
+
+  <form class="filtro" [formGroup]="filtro" (ngSubmit)="filtrar()">
+    <div class="campo">
+      <label for="min">Precio mínimo (S/)</label>
+      <input id="min" type="number" min="0" formControlName="min" />
+    </div>
+    <div class="campo">
+      <label for="max">Precio máximo (S/)</label>
+      <input id="max" type="number" min="0" formControlName="max" />
+    </div>
+    <div class="acciones">
+      <button class="btn" type="submit">Filtrar por precio</button>
+      <button class="btn secundario" type="button" (click)="cargar()">Ver todo</button>
+    </div>
+  </form>
+
+  @if (filtrado()) {
+    <p class="exito">Mostrando {{ productos().length }} producto(s) dentro del rango.</p>
+  }
+  @if (error()) {
+    <p class="aviso-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p>Cargando catálogo…</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Producto</th>
+          <th>Categoría</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of productos(); track p.id) {
+          <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.categoria }}</td>
+            <td>{{ p.precio | currency: 'PEN' : 'S/ ' }}</td>
+            <td [class.agotado]="p.stock === 0">{{ p.stock }}</td>
+            <td>
+              @if (auth.tieneRol('ROLE_ADMIN')) {
+                <a [routerLink]="['/inventario/salida', p.id]">Registrar salida</a>
+              } @else {
+                <span>Solo lectura</span>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6">No hay productos para mostrar.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

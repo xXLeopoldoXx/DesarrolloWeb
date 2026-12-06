@@ -1,0 +1,24 @@
+<header class="cabecera">
+  <div class="marca">
+    <strong>Tienda UTP</strong>
+    <span>Inventario · Angular 22 + Spring Boot</span>
+  </div>
+
+  <nav aria-label="Navegación principal">
+    @if (auth.autenticado()) {
+      <a routerLink="/productos" routerLinkActive="activo">Catálogo</a>
+      @if (auth.tieneRol('ROLE_ADMIN')) {
+        <a routerLink="/productos/nuevo" routerLinkActive="activo">Nuevo producto</a>
+        <a routerLink="/admin/resumen" routerLinkActive="activo">Panel ADMIN</a>
+      }
+      <span class="sesion">{{ auth.perfil()?.username }}</span>
+      <button type="button" (click)="auth.cerrarSesion()">Cerrar sesión</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="activo">Iniciar sesión</a>
+    }
+  </nav>
+</header>
+
+<main class="contenedor">
+  <router-outlet />
+</main>

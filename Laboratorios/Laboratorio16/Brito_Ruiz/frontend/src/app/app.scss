@@ -1,0 +1,79 @@
+@use 'estilos/variables' as v;
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.85rem 1.5rem;
+  background: v.$primario;
+  color: #fff;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.marca {
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  flex: 1;
+
+  a {
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font-weight: 600;
+
+    &:hover,
+    &.activo {
+      background: rgba(255, 255, 255, 0.16);
+    }
+  }
+}
+
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rol {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+
+  &--admin {
+    background: v.$acento;
+    color: v.$primario;
+  }
+}
+
+.salir {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.contenido {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}

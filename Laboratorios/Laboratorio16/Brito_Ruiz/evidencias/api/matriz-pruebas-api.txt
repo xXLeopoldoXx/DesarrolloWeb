@@ -1,0 +1,16 @@
+T02 GET estado con JWT válido        -> {"servicio":"Tienda UTP API","estado":"OPERATIVO","fecha":"2026-12-05"} [HTTP 200]
+T03 GET estado sin JWT               -> 401
+T04 GET estado con JWT inválido      -> 401
+T05 POST válido (ISO yyyy-MM-dd)     -> {"mensaje":"Datos recibidos y validados","nombre":"Prueba integral","monto":125.50,"fecha":"2026-10-01","correo":null} [HTTP 200]
+T06 POST nombre de 1 carácter        -> {"codigo":"VALIDACION","mensaje":"nombre: debe tener al menos 3 caracteres","fecha":"<fecha-hora>"} [HTTP 400]
+T07 POST monto negativo              -> {"codigo":"VALIDACION","mensaje":"monto: debe ser mayor o igual a 0.01","fecha":"<fecha-hora>"} [HTTP 400]
+T08 POST fecha dd/MM/yyyy            -> {"codigo":"JSON_INVALIDO","mensaje":"Compruebe tipos de datos, formato y fecha yyyy-MM-dd","fecha":"<fecha-hora>"} [HTTP 400]
+T09 POST sin campo monto             -> {"codigo":"VALIDACION","mensaje":"monto: es obligatorio","fecha":"<fecha-hora>"} [HTTP 400]
+Reto correo válido                   -> {"mensaje":"Datos recibidos y validados","nombre":"Prueba","monto":5,"fecha":"2026-10-01","correo":"ana@utp.edu.pe"} [HTTP 200]
+Reto correo inválido                 -> {"codigo":"VALIDACION","mensaje":"correo: no tiene un formato válido","fecha":"<fecha-hora>"} [HTTP 400]
+T10 URL incorrecta (diagnosticos)    -> 404
+T10b URL incorrecta SIN token        -> 401 (la seguridad responde antes que el mapping)
+T11 USER en operación de ADMIN       -> 403
+405 GET donde corresponde POST       -> 405
+T13 preflight origen permitido       -> HTTP/1.1 200  Access-Control-Allow-Origin: http://localhost:4200 Access-Control-Allow-Methods: GET,POST,PUT,PATCH,DELETE,OPTIONS Access-Control-Allow-Headers: authorization, content-type 
+T12 preflight origen NO permitido    -> HTTP/1.1 403   (127.0.0.1 es otro origen)

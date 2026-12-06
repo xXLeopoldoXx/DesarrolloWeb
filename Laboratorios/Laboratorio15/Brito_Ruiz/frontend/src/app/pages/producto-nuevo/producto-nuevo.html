@@ -1,0 +1,51 @@
+<section class="tarjeta formulario">
+  <h1>Nuevo producto</h1>
+  <p class="subtitulo">Disponible únicamente para administradores.</p>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" formControlName="nombre" />
+      @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+        <small class="error">El nombre es obligatorio (al menos 3 caracteres).</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="categoria">Categoría</label>
+      <input id="categoria" formControlName="categoria" />
+      @if (form.controls.categoria.touched && form.controls.categoria.invalid) {
+        <small class="error">La categoría es obligatoria.</small>
+      }
+    </div>
+
+    <div class="fila">
+      <div class="campo">
+        <label for="precio">Precio (S/)</label>
+        <input id="precio" type="number" min="0.01" step="0.01" formControlName="precio" />
+        @if (form.controls.precio.touched && form.controls.precio.invalid) {
+          <small class="error">El precio debe ser mayor que 0.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="stock">Stock inicial</label>
+        <input id="stock" type="number" min="0" step="1" formControlName="stock" />
+        @if (form.controls.stock.touched && form.controls.stock.invalid) {
+          <small class="error">Ingresa un número entero, 0 o más.</small>
+        }
+      </div>
+    </div>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <div class="acciones">
+      <button type="submit" class="boton" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : 'Guardar producto' }}
+      </button>
+      <a routerLink="/productos">Cancelar</a>
+    </div>
+  </form>
+</section>

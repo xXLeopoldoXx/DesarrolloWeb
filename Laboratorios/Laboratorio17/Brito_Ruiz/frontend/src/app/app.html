@@ -1,0 +1,24 @@
+@if (auth.autenticado()) {
+  <header class="cabecera">
+    <a routerLink="/productos" class="marca">Tienda UTP</a>
+
+    <nav aria-label="Menú principal">
+      <a routerLink="/productos" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Catálogo</a>
+      <a routerLink="/diagnostico" routerLinkActive="activo">Diagnóstico</a>
+      @if (auth.esAdmin()) {
+        <a routerLink="/productos/nuevo" routerLinkActive="activo">Nuevo producto</a>
+        <a routerLink="/admin/resumen" routerLinkActive="activo">Indicadores</a>
+      }
+    </nav>
+
+    <div class="sesion">
+      <span class="usuario">{{ auth.perfil()?.username }}</span>
+      <span class="rol" [class.rol--admin]="auth.esAdmin()">{{ auth.esAdmin() ? 'ADMIN' : 'USER' }}</span>
+      <button type="button" class="salir" (click)="auth.cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+}
+
+<main class="contenido">
+  <router-outlet />
+</main>

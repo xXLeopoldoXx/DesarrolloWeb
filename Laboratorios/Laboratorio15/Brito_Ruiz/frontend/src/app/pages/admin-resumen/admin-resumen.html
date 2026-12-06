@@ -1,0 +1,29 @@
+<section>
+  <h1>Indicadores</h1>
+  <p class="subtitulo">Resumen administrativo del inventario (GET /api/admin/resumen).</p>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  } @else if (resumen(); as r) {
+    <div class="indicadores">
+      <article class="tarjeta">
+        <span>Productos</span>
+        <strong>{{ r.totalProductos }}</strong>
+      </article>
+      <article class="tarjeta" [class.alerta]="r.productosConStockBajo > 0">
+        <span>Con stock bajo (&lt; 5)</span>
+        <strong>{{ r.productosConStockBajo }}</strong>
+      </article>
+      <article class="tarjeta">
+        <span>Movimientos registrados</span>
+        <strong>{{ r.totalMovimientos }}</strong>
+      </article>
+      <article class="tarjeta">
+        <span>Estado del backend</span>
+        <strong class="estado">{{ r.estado }}</strong>
+      </article>
+    </div>
+  } @else {
+    <p role="status">Cargando indicadores…</p>
+  }
+</section>

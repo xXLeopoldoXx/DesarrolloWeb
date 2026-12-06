@@ -1,0 +1,20 @@
+P01 login correcto (admin)            -> 200  | token recibido: si (no se imprime)
+P01 /auth/me con el token             -> {"username":"admin","roles":["ROLE_USER","ROLE_ADMIN"]}
+P02 login con clave incorrecta        -> 401
+P03 USER GET /productos               -> 200
+P04 USER rango min=100 max=1000       -> 200 | [('Mochila escolar', 129.0), ('Teclado mecánico', 249.9), ('Monitor 24 pulgadas', 699.0)]
+P05 ADMIN crea producto               -> creado id=6 stock=10
+P05b ADMIN crea con nombre vacío      -> 400 (validación del servidor)
+P07 ADMIN salida de 2 unidades        -> 200 | stock antes=10 después=8
+P08 cantidad 0                        -> 400
+P08 cantidad decimal 1.5              -> 400
+P09 salida que excede el stock (999)  -> 400 | stock antes=8 después=8 (sin cambio)
+P10 USER intenta POST de inventario   -> 403 | stock antes=8 después=8 (sin cambio)
+P11 catálogo sin token                -> 401
+P12 token manipulado                  -> 401
+P13 ruta inexistente (con token)      -> 404
+P16 rollback provocado                -> 500 | stock antes=8 después=8 (sin cambio parcial)
+USER GET /admin/resumen               -> 403
+ADMIN GET /admin/resumen              -> {"totalProductos":6,"productosConStockBajo":2,"totalMovimientos":1,"estado":"BACKEND_OPERATIVO"}
+CORS preflight desde :4200            -> HTTP/1.1 200  Access-Control-Allow-Origin: http://localhost:4200 
+CORS preflight desde otro origen      -> 403

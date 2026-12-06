@@ -1,0 +1,23 @@
+Evidencias de consola y Network (DevTools) — Laboratorio 16. Sin tokens ni contraseñas.
+
+1) POST válido desde la pantalla de diagnóstico (origen http://localhost:4200):
+   OPTIONS http://localhost:8081/api/diagnostico/estado  -> 200 (preflight CORS)
+   GET     http://localhost:8081/api/diagnostico/estado  -> 200
+   OPTIONS http://localhost:8081/api/diagnostico/validar -> 200 (preflight CORS)
+   POST    http://localhost:8081/api/diagnostico/validar -> 200
+
+2) Interceptor de diagnóstico ante un 400 (fecha futura):
+   [warn] API: POST http://localhost:8081/api/diagnostico/validar status: 400
+   (solo método, ruta sin query y status; nunca el token ni el cuerpo)
+
+3) CORS bloqueado al abrir la misma app desde http://localhost:4201 (origen no autorizado):
+   [error] Access to fetch at 'http://localhost:8081/api/auth/login' from origin 'http://localhost:4201'
+   has been blocked by CORS policy: Response to preflight request doesn't pass access control check:
+   No 'Access-Control-Allow-Origin' header is present on the requested resource.
+   -> HttpClient recibe status 0 y la pantalla muestra «No hay conexión con la API…».
+   El mismo login desde http://localhost:4200 funciona (origen permitido en CorsConfig).
+
+4) Backend detenido y «Consultar estado de la API» (reto avanzado: timeout + reintento solo para GET):
+   GET http://localhost:8081/api/diagnostico/estado [FAILED: net::ERR_CONNECTION_REFUSED]  x3  (1 intento + 2 reintentos)
+   -> «Sin respuesta de API: revise red, CORS o servidor.»
+   El POST /validar nunca se reintenta (podría duplicar una operación).

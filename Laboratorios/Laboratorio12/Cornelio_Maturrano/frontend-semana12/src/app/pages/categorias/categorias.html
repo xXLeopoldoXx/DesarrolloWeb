@@ -1,0 +1,12 @@
+<section>
+  <p class="eyebrow">CATÁLOGO</p>
+  <h1>Categorías</h1>
+
+  <div class="grid">
+    @for (categoria of categorias; track categoria) {
+      <article class="card">
+        <h2>{{ categoria }}</h2>
+      </article>
+    }
+  </div>
+</section>

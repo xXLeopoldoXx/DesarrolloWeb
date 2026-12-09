@@ -37,3 +37,7 @@ build/
 
 ### Gradle (archivos generados, no se versionan) ###
 .gradle/
+
+### Secretos del despliegue ###
+.env
+respaldo.sql

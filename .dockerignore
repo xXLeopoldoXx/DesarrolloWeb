@@ -1,0 +1,14 @@
+# Artefactos locales que no hacen falta para construir el backend.
+target/
+frontend/
+Laboratorios/
+docs/
+
+# Evita incluir secretos y estado local en el contexto de construcción.
+config/
+.env*
+.git/
+.vscode/
+.idea/
+
+*.log

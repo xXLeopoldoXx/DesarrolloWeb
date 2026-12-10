@@ -1,0 +1,35 @@
+<main class="contenedor">
+
+  <a routerLink="/productos" class="volver">
+    ← Volver al catálogo
+  </a>
+
+  <h1>Panel administrativo</h1>
+
+  <p>Resumen general del sistema de inventarios.</p>
+
+  @if (cargando()) {
+    <p>Cargando indicadores...</p>
+  }
+
+  @if (error()) {
+    <div class="error">{{ error() }}</div>
+  }
+
+  <div class="indicadores">
+
+    @for (dato of resumen() | keyvalue; track dato.key) {
+
+      <article class="indicador">
+
+        <h3>{{ dato.key }}</h3>
+
+        <pre>{{ dato.value | json }}</pre>
+
+      </article>
+
+    }
+
+  </div>
+
+</main>

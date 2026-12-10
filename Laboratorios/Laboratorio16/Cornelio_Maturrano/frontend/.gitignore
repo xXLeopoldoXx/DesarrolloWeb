@@ -1,0 +1,19 @@
+# Spring Boot
+backend/target/
+*.jar
+*.log
+
+# Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE
+.vscode/
+.idea/
+
+# Credenciales y configuraciones locales
+.env
+.env.*
+!.env.example
+application-local.properties

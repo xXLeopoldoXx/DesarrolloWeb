@@ -1,0 +1,69 @@
+<div class="login-contenedor">
+
+  <div class="login-card">
+
+    <div class="logo">UTP</div>
+
+    <h1>Tienda UTP</h1>
+
+    <p>Sistema de gestión de inventarios</p>
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="iniciarSesion()">
+
+      <label for="username">Usuario</label>
+
+      <input
+        id="username"
+        type="text"
+        formControlName="username"
+        placeholder="Ingrese su usuario"
+        autocomplete="username">
+
+      @if (
+        formulario.controls.username.touched &&
+        formulario.controls.username.invalid
+      ) {
+        <small>El usuario es obligatorio.</small>
+      }
+
+      <label for="password">Contraseña</label>
+
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Ingrese su contraseña"
+        autocomplete="current-password">
+
+      @if (
+        formulario.controls.password.touched &&
+        formulario.controls.password.invalid
+      ) {
+        <small>La contraseña es obligatoria.</small>
+      }
+
+      @if (error()) {
+        <div class="error">
+          {{ error() }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        [disabled]="cargando()">
+
+        {{ cargando() ? 'Ingresando...' : 'Iniciar sesión' }}
+
+      </button>
+
+    </form>
+
+    <footer>
+      Laboratorio 15 - Desarrollo Web
+    </footer>
+
+  </div>
+
+</div>

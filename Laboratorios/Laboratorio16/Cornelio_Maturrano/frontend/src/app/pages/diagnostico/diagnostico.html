@@ -1,0 +1,173 @@
+<div class="contenedor">
+
+  <header class="encabezado">
+
+    <div>
+      <span class="etiqueta">LABORATORIO 16</span>
+      <h1>Diagnóstico de integración</h1>
+      <p>Comunicación entre Angular y Spring Boot</p>
+    </div>
+
+    <a routerLink="/productos" class="btn secundario">
+      Volver al catálogo
+    </a>
+
+  </header>
+
+  <section class="tarjeta">
+
+    <h2>Estado del backend</h2>
+
+    <button
+      class="btn primario"
+      (click)="consultarEstado()"
+      [disabled]="cargando()">
+      Consultar estado
+    </button>
+
+    @if (estado(); as datos) {
+
+      <div class="estado">
+
+        <p><strong>Estado:</strong> {{ datos.estado }}</p>
+
+        <p><strong>Servicio:</strong> {{ datos.servicio }}</p>
+
+        <p><strong>Fecha:</strong> {{ datos.fecha }}</p>
+
+      </div>
+
+    }
+
+  </section>
+
+  <section class="tarjeta">
+
+    <h2>Validación de datos JSON</h2>
+
+    <p>Envíe información al backend para comprobar el contrato HTTP.</p>
+
+    <form [formGroup]="formulario" (ngSubmit)="enviar()">
+
+      <div class="campo">
+
+        <label for="nombre">Nombre</label>
+
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre"
+          placeholder="Producto de prueba">
+
+        @if (formulario.controls.nombre.touched &&
+             formulario.controls.nombre.invalid) {
+
+          <small class="error-texto">
+            Ingrese al menos 3 caracteres.
+          </small>
+
+        }
+
+      </div>
+
+      <div class="campo">
+
+        <label for="monto">Monto (S/)</label>
+
+        <input
+          id="monto"
+          type="number"
+          formControlName="monto"
+          min="0.01"
+          step="0.01">
+
+        @if (formulario.controls.monto.touched &&
+             formulario.controls.monto.invalid) {
+
+          <small class="error-texto">
+            El monto debe ser mayor a cero.
+          </small>
+
+        }
+
+      </div>
+
+      <div class="campo">
+
+        <label for="fecha">Fecha</label>
+
+        <input
+          id="fecha"
+          type="date"
+          formControlName="fecha"
+          [max]="hoy">
+
+      </div>
+
+      <div class="acciones">
+
+        <button
+          type="submit"
+          class="btn primario"
+          [disabled]="cargando()">
+
+          Enviar al backend
+
+        </button>
+
+        <button
+          type="button"
+          class="btn secundario"
+          (click)="limpiar()"
+          [disabled]="cargando()">
+
+          Limpiar
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+  @if (cargando()) {
+
+    <div class="aviso">
+      Procesando solicitud...
+    </div>
+
+  }
+
+  @if (error()) {
+
+    <div class="error">
+      <strong>Error de comunicación</strong>
+      <p>{{ error() }}</p>
+    </div>
+
+  }
+
+  @if (respuesta(); as datos) {
+
+    <section class="tarjeta resultado">
+
+      <h2>Respuesta del backend</h2>
+
+      <p><strong>Mensaje:</strong> {{ datos.mensaje }}</p>
+
+      <p><strong>Nombre:</strong> {{ datos.nombre }}</p>
+
+      <p><strong>Monto:</strong> S/ {{ datos.monto }}</p>
+
+      <p><strong>Fecha ISO:</strong> {{ datos.fecha }}</p>
+
+    </section>
+
+  }
+
+  <footer>
+    Tienda UTP | Angular + Spring Boot + JWT
+  </footer>
+
+</div>

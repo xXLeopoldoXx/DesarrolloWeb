@@ -1,0 +1,189 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f1f5f9;
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+}
+
+.contenedor {
+  max-width: 1250px;
+  margin: auto;
+  padding: 25px;
+}
+
+header {
+  background: #16365c;
+  color: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  margin: 0 0 12px;
+}
+
+header p {
+  margin: 5px 0;
+}
+
+.tarjeta {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #0000000d;
+}
+
+h2 {
+  margin-top: 0;
+  color: #16365c;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: bold;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: 2px solid #93c5fd;
+}
+
+small {
+  color: #dc2626;
+  font-weight: normal;
+}
+
+button {
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.9);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+form .acciones {
+  margin-top: 20px;
+}
+
+.barra {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.barra input {
+  flex: 1;
+}
+
+.secundario {
+  background: #64748b;
+}
+
+.editar {
+  background: #d97706;
+}
+
+.patch {
+  background: #7c3aed;
+}
+
+.eliminar {
+  background: #dc2626;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  background: #16365c;
+  color: white;
+  text-align: left;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+  background: #f8fafc;
+}
+
+.alerta {
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.exito {
+  background: #dcfce7;
+  color: #166534;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 15px;
+}
+
+@media (max-width: 700px) {
+  .campos {
+    grid-template-columns: 1fr;
+  }
+
+  .barra {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contenedor {
+    padding: 12px;
+  }
+}

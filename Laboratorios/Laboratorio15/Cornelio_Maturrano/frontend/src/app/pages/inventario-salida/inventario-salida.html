@@ -1,0 +1,70 @@
+<main class="contenedor">
+
+  <a routerLink="/productos" class="volver">
+    ← Volver al catálogo
+  </a>
+
+  <section class="tarjeta">
+
+    <h1>Registrar salida de inventario</h1>
+
+    @if (producto(); as p) {
+
+      <div class="informacion">
+
+        <p><strong>Producto:</strong> {{ p.nombre }}</p>
+
+        <p><strong>Categoría:</strong> {{ p.categoria }}</p>
+
+        <p><strong>Stock disponible:</strong> {{ p.stock }}</p>
+
+      </div>
+
+      <label for="cantidad">Cantidad de salida</label>
+
+      <input
+        id="cantidad"
+        type="number"
+        [(ngModel)]="cantidad"
+        min="1"
+        step="1"
+        [max]="p.stock">
+
+      @if (
+        cantidad !== null &&
+        cantidad > 0 &&
+        cantidad <= p.stock
+      ) {
+        <p>
+          Stock restante estimado:
+          <strong>{{ p.stock - cantidad }}</strong>
+        </p>
+      }
+
+      <div class="acciones">
+
+        <a routerLink="/productos" class="cancelar">
+          Cancelar
+        </a>
+
+        <button
+          (click)="registrar()"
+          [disabled]="guardando()">
+
+          {{ guardando() ? 'Procesando...' : 'Registrar salida' }}
+
+        </button>
+
+      </div>
+
+    } @else if (!error()) {
+      <p>Cargando producto...</p>
+    }
+
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+
+  </section>
+
+</main>

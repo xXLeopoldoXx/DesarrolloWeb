@@ -1,0 +1,81 @@
+<main class="contenedor">
+
+  <a routerLink="/productos" class="volver">
+    ← Volver al catálogo
+  </a>
+
+  <section class="tarjeta">
+
+    <h1>Nuevo producto</h1>
+
+    <p>Complete los datos del producto.</p>
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="guardar()">
+
+      <label for="nombre">Nombre del producto</label>
+
+      <input
+        id="nombre"
+        type="text"
+        formControlName="nombre"
+        placeholder="Ej. Teclado inalámbrico">
+
+      <label for="categoria">Categoría</label>
+
+      <input
+        id="categoria"
+        type="text"
+        formControlName="categoria"
+        placeholder="Ej. Tecnología">
+
+      <label for="precio">Precio (S/)</label>
+
+      <input
+        id="precio"
+        type="number"
+        formControlName="precio"
+        min="0.01"
+        step="0.01">
+
+      <label for="stock">Stock inicial</label>
+
+      <input
+        id="stock"
+        type="number"
+        formControlName="stock"
+        min="0"
+        step="1">
+
+      @if (formulario.invalid && formulario.touched) {
+        <div class="error">
+          Complete correctamente todos los campos.
+        </div>
+      }
+
+      @if (error()) {
+        <div class="error">{{ error() }}</div>
+      }
+
+      <div class="acciones">
+
+        <a routerLink="/productos" class="cancelar">
+          Cancelar
+        </a>
+
+        <button
+          type="submit"
+          [disabled]="guardando()">
+
+          {{ guardando() ? 'Guardando...' : 'Guardar producto' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+</main>

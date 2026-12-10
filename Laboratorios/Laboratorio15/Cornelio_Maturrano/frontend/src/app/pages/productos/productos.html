@@ -1,0 +1,152 @@
+<header class="barra">
+
+  <div>
+    <h2>Tienda UTP</h2>
+    <span>Sistema de gestión de inventarios</span>
+  </div>
+
+  <div class="sesion">
+    <span>{{ auth.getUsuario()?.username }}</span>
+
+    <button (click)="cerrarSesion()">
+      Cerrar sesión
+    </button>
+  </div>
+
+</header>
+
+<main class="contenedor">
+
+  <div class="encabezado">
+
+    <div>
+      <h1>Catálogo de productos</h1>
+      <p>Consulta y administra el inventario.</p>
+    </div>
+
+    @if (auth.esAdmin()) {
+      <div class="acciones">
+
+        <a routerLink="/productos/nuevo" class="boton">
+          + Nuevo producto
+        </a>
+
+        <a routerLink="/admin/resumen" class="boton secundario">
+          Panel administrativo
+        </a>
+
+      </div>
+    }
+
+  </div>
+
+  <section class="filtros">
+
+    <h3>Filtrar por precio</h3>
+
+    <div class="campos">
+
+      <input
+        type="number"
+        [(ngModel)]="min"
+        placeholder="Precio mínimo"
+        min="0">
+
+      <input
+        type="number"
+        [(ngModel)]="max"
+        placeholder="Precio máximo"
+        min="0">
+
+      <button (click)="filtrar()">Buscar</button>
+
+      <button class="secundario" (click)="limpiar()">
+        Limpiar
+      </button>
+
+    </div>
+
+  </section>
+
+  @if (error()) {
+    <div class="error">{{ error() }}</div>
+  }
+
+  @if (cargando()) {
+    <p>Cargando productos...</p>
+  }
+
+  <section class="tabla-contenedor">
+
+    <h3>Productos registrados ({{ productos().length }})</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Producto</th>
+          <th>Categoría</th>
+          <th>Precio</th>
+          <th>Stock</th>
+
+          @if (auth.esAdmin()) {
+            <th>Acciones</th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (producto of productos(); track producto.id) {
+
+          <tr>
+
+            <td>{{ producto.id }}</td>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.categoria }}</td>
+            <td>S/ {{ producto.precio | number:'1.2-2' }}</td>
+
+            <td>
+              <span
+                class="stock"
+                [class.bajo]="producto.stock <= 5">
+
+                {{ producto.stock }}
+
+              </span>
+            </td>
+
+            @if (auth.esAdmin()) {
+              <td>
+
+                <a
+                  class="salida"
+                  [routerLink]="['/inventario/salida', producto.id]">
+
+                  Registrar salida
+
+                </a>
+
+              </td>
+            }
+
+          </tr>
+
+        } @empty {
+
+          <tr>
+            <td [attr.colspan]="auth.esAdmin() ? 6 : 5">
+              No hay productos registrados.
+            </td>
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </section>
+
+</main>
